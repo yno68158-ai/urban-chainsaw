@@ -1,0 +1,6 @@
+# Randomizer+ v0.3 experimental source
+Target requested: GD 2.2091 Windows. Geode v6.1.0 is an unverified SDK assumption; adjust both manifest and workflow to the actual compatible SDK release. Not compiled against Geode.
+
+Raw section import: in the mod save directory `levels`, create a `.txt` file with first line `startX,endX` (world units), followed by the decoded GD level string including its header. Each file describes one manually chosen section. Existing encoded single-line imports remain supported as a fallback. Raw sections take priority. The mixer selects eight sections with replacement, shifts object X coordinates and inserts 450 world units of empty space. All other object properties are retained verbatim, but this does NOT preserve global settings, trigger history, group isolation, song offsets, or player state. Empty space is NOT a safe transition. Choose simple grounded cube sections for experimentation. No playability guarantee. Death reroll, settings UI, full GMD import and safe state transitions remain unimplemented. Do not use for normal progression; stats isolation is not implemented.
+
+Build via GitHub Actions workflow; SDK/API compatibility must be checked. Standalone mixer test can be built with `g++ -std=c++20 tests/mixer.cpp -o mixer-test`.
